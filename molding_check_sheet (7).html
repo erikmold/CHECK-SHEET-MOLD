@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mold Check Sheet Maintenance</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-size: 0.8rem; /* Ukuran font lebih kecil agar muat banyak data */
+        }
+        .sheet-container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+        .header-title {
+            font-weight: bold;
+            text-align: center;
+            border-bottom: 3px solid #000;
+            padding-bottom: 5px;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        .section-title {
+            background-color: #e9ecef;
+            font-weight: bold;
+            text-align: center;
+            padding: 4px;
+            margin-top: 10px;
+            border: 1px solid #dee2e6;
+            font-size: 0.85rem;
+        }
+        .table-check td, .table-check th {
+            vertical-align: middle;
+            padding: 0.2rem 0.4rem;
+        }
+        .form-select-sm, .form-control-sm {
+            font-size: 0.75rem;
+            padding: 0.2rem 0.4rem;
+        }
+        .table-dept th, .table-dept td {
+            padding: 0.2rem;
+            text-align: center;
+            vertical-align: middle;
+        }
+        
+        /* Tambahan untuk highlight baris yang di-disable (NOT USE) */
+        select:disabled, input:disabled {
+            background-color: #e9ecef;
+            cursor: not-allowed;
+            color: #6c757d;
+        }
+
+        /* CSS Print / PDF */
+        @media print {
+            body {
+                background-color: white;
+                font-size: 9px !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .sheet-container {
+                box-shadow: none;
+                padding: 0;
+                margin: 0;
+                width: 100%;
+            }
+            .no-print { display: none !important; }
+            .page-break-avoid { page-break-inside: avoid; }
+            select, input, textarea {
+                border: 0 !important;
+                background: transparent !important;
+                padding: 0 !important;
+                resize: none;
+            }
+            .table-check td, .table-check th, .table-dept td, .table-dept th {
+                border: 1px solid #000 !important;
+            }
+            /* Menghilangkan tanda panah dropdown saat print */
+            select {
+                -webkit-appearance: none;
+                -moz-appearance: none;
+                appearance: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container-fluid px-4">
+    <div class="sheet-container" id="printableArea">
+        
+        <!-- HEADER LOGO & TITLE -->
+        <div class="row align-items-center mb-2">
+            <div class="col-3 text-center">
+                <img src="Screenshot 2026-06-09 095136.jpg" alt="Logo Moriroku" style="max-height: 45px; object-fit: contain; margin-bottom: 2px;" onerror="this.onerror=null; this.outerHTML='<h3 style=\'color:#1a365d; font-weight:900; margin-bottom:2px; letter-spacing:1px; border-bottom:3px solid #cbd5e1; display:inline-block; padding:0 5px;\'>MORIROKU</h3>';">
+                <br>
+                <small class="text-muted fw-bold" style="font-size:0.65rem;">PT MORIROKU TECHNOLOGY INDONESIA</small>
+            </div>
+            <div class="col-6 text-center">
+                <h1 class="header-title mb-0">MOLD CHECK SHEET MAINTENANCE</h1>
+            </div>
+            <div class="col-3 text-end text-muted">
+                <small style="font-size:0.7rem;">MTIN-F-MT-079-01</small>
+            </div>
+        </div>
+
+        <form id="moldForm">
+            <!-- HEADER INFO -->
+            <div class="row g-1 mb-2">
+                <!-- Kiri -->
+                <div class="col-md-4">
+                    <table class="table table-sm table-borderless mb-0">
+                        <tr><td width="40%" class="fw-bold">PART NAME</td><td width="5%">:</td><td><input type="text" name="partName" class="form-control form-control-sm border-secondary" required></td></tr>
+                        <tr><td class="fw-bold">PART NUMBER</td><td>:</td><td><input type="text" name="partNumber" class="form-control form-control-sm border-secondary" required></td></tr>
+                        <tr><td class="fw-bold">MACHINE TONAGE</td><td>:</td><td><input type="text" name="machineTonage" class="form-control form-control-sm border-secondary"></td></tr>
+                        <tr><td class="fw-bold">MODEL</td><td>:</td><td><input type="text" name="model" class="form-control form-control-sm border-secondary"></td></tr>
+                        <tr><td class="fw-bold">MAINTENANCE DATE</td><td>:</td><td><input type="date" name="maintenanceDate" class="form-control form-control-sm border-secondary" required></td></tr>
+                    </table>
+                </div>
+                <!-- Tengah -->
+                <div class="col-md-4">
+                    <table class="table table-sm table-borderless mb-0">
+                        <tr><td width="45%" class="fw-bold">MOLD STATUS</td><td width="5%">:</td>
+                            <td>
+                                <select name="moldStatus" class="form-select form-select-sm border-secondary">
+                                    <option value="ACTIVE">ACTIVE</option>
+                                    <option value="DISCONTINUED">DISCONTINUED</option>
+                                </select>
+                            </td>
+                        </tr>
+                        <tr><td class="fw-bold">METODE PREVENTIVE</td><td>:</td>
+                            <td>
+                                <select name="preventiveMethod" class="form-select form-select-sm border-secondary">
+                                    <option value="PERIODIC">PERIODIC</option>
+                                    <option value="SHOOT">SHOOT</option>
+                                </select>
+                            </td>
+                        </tr>
+                        <tr><td class="fw-bold">QUANTITY SHOOT</td><td>:</td><td><input type="number" name="qtyShoot" class="form-control form-control-sm border-secondary"></td></tr>
+                        <tr><td class="fw-bold text-danger">STATUS (Delay Check)</td><td>:</td>
+                            <td>
+                                <select name="status" class="form-select form-select-sm border-secondary fw-bold text-primary">
+                                    <option value="ON TIME">ON TIME</option>
+                                    <option value="DELAYED">DELAYED</option>
+                                </select>
+                            </td>
+                        </tr>
+                        <tr><td class="fw-bold">CUSTOMER</td><td>:</td><td><input type="text" name="customer" class="form-control form-control-sm border-secondary"></td></tr>
+                    </table>
+                </div>
+                <!-- Kanan (Operator/Sistem) -->
+                <div class="col-md-4">
+                    <table class="table table-sm table-borderless mb-0">
+                        <tr><td width="40%" class="fw-bold">OPERATOR</td><td width="5%">:</td><td><input type="text" name="operator" class="form-control form-control-sm border-secondary" required></td></tr>
+                    </table>
+                </div>
+            </div>
+
+            <!-- CHECKLIST AREA (DENGAN BEFORE & AFTER) -->
+            <div class="row g-2">
+                <!-- OUTSIDE -->
+                <div class="col-md-6">
+                    <div class="section-title">OUT SIDE OF MOLD</div>
+                    <table class="table table-sm table-bordered table-check mt-1">
+                        <thead class="table-light text-center" style="font-size: 0.75rem;">
+                            <tr>
+                                <th>Item Pengecekan</th>
+                                <th>STANDART</th>
+                                <th width="15%">BEFORE</th>
+                                <th width="15%">AFTER</th>
+                            </tr>
+                        </thead>
+                        <tbody id="outTable"></tbody>
+                    </table>
+                </div>
+
+                <!-- INSIDE -->
+                <div class="col-md-6">
+                    <div class="section-title">INSIDE OF MOLD</div>
+                    <table class="table table-sm table-bordered table-check mt-1">
+                        <thead class="table-light text-center" style="font-size: 0.75rem;">
+                            <tr>
+                                <th>Item Pengecekan</th>
+                                <th>STANDART</th>
+                                <th width="15%">BEFORE</th>
+                                <th width="15%">AFTER</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inTable"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- NOTES -->
+            <div class="row g-2 mt-1 page-break-avoid">
+                <div class="col-md-12">
+                    <label class="fw-bold form-label mb-0" style="font-size: 0.8rem;">Mold maintenance note:</label>
+                    <textarea name="maintenanceNote" class="form-control form-control-sm border-secondary" rows="2" placeholder="Catatan perawatan..."></textarea>
+                </div>
+                <div class="col-md-12 mt-1">
+                    <label class="fw-bold form-label mb-0" style="font-size: 0.8rem;">Remark due to delay:</label>
+                    <textarea name="remarkDelay" class="form-control form-control-sm border-secondary" rows="2" placeholder="Alasan keterlambatan (jika ada)..."></textarea>
+                </div>
+            </div>
+
+            <!-- DEPT CONFIRMATION -->
+            <div class="row g-2 mt-2 page-break-avoid">
+                <div class="col-md-6">
+                    <h6 class="fw-bold mb-1" style="font-size: 0.8rem;">1. Injection Dept & Mold Maintenance Reason:</h6>
+                    <table class="table table-sm table-bordered table-dept">
+                        <thead class="table-light">
+                            <tr><th>No</th><th>Item Check</th><th>Standard</th><th>Actual</th><th>Validity period</th><th>Remark</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>1</td><td>Slider</td><td>Function</td><td><input type="text" class="form-control form-control-sm"></td><td><input type="text" class="form-control form-control-sm"></td><td><input type="text" class="form-control form-control-sm"></td></tr>
+                            <tr><td>2</td><td>Ejector</td><td>Function</td><td><input type="text" class="form-control form-control-sm"></td><td><input type="text" class="form-control form-control-sm"></td><td><input type="text" class="form-control form-control-sm"></td></tr>
+                            <tr><td>3</td><td>Gas Vent</td><td>Function</td><td><input type="text" class="form-control form-control-sm"></td><td><input type="text" class="form-control form-control-sm"></td><td><input type="text" class="form-control form-control-sm"></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="col-md-6">
+                    <h6 class="fw-bold mb-1" style="font-size: 0.8rem;">2. Qc Dept Confirmation:</h6>
+                    <table class="table table-sm table-bordered table-dept">
+                        <thead class="table-light">
+                            <tr><th>No</th><th>Item Check</th><th>Standard</th><th>Actual</th><th>Validity period</th><th>Remark</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>1</td><td>Visual Part</td><td></td><td><input type="text" class="form-control form-control-sm"></td><td><input type="text" class="form-control form-control-sm"></td><td><input type="text" class="form-control form-control-sm"></td></tr>
+                            <tr><td>2</td><td>Part Weight</td><td></td><td><input type="text" class="form-control form-control-sm"></td><td><input type="text" class="form-control form-control-sm"></td><td><input type="text" class="form-control form-control-sm"></td></tr>
+                            <tr><td>3</td><td>Dimensi Part</td><td></td><td><input type="text" class="form-control form-control-sm"></td><td><input type="text" class="form-control form-control-sm"></td><td><input type="text" class="form-control form-control-sm"></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- PROBLEM RECORD & CORRECTIVE ACTION -->
+            <div class="row g-2 mt-2 page-break-avoid">
+                <div class="col-md-12">
+                    <div class="d-flex justify-content-between align-items-end mb-1">
+                        <h6 class="fw-bold mb-0" style="font-size: 0.8rem;">3. Problem Record & Corrective Action (Tindakan Perbaikan):</h6>
+                        <!-- HIGHLIGHT PERSENTASE OTOMATIS -->
+                        <div class="border border-primary bg-light px-3 py-1 rounded shadow-sm no-print" style="font-size: 0.75rem; font-weight: bold;">
+                            <span class="text-secondary me-2">Kalkulasi Otomatis (Mold Condition):</span> 
+                            Before = <span id="sysBeforePct" class="text-danger">0%</span> 
+                            <span class="mx-1">|</span> 
+                            After = <span id="sysAfterPct" class="text-success">-</span>
+                        </div>
+                    </div>
+                    <table class="table table-sm table-bordered table-dept">
+                        <thead class="table-light" style="font-size: 0.75rem;">
+                            <tr>
+                                <th width="5%">No</th>
+                                <th width="25%">Item Problem / Kendala</th>
+                                <th width="40%">Corrective Action / Tindakan Perbaikan</th>
+                                <th width="15%">Before Prev. (%)</th>
+                                <th width="15%">After Prev. (%)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td class="p-0"><input type="text" class="form-control form-control-sm border-0 shadow-none px-2" placeholder="Cth: Selang bocor"></td>
+                                <td class="p-0"><input type="text" class="form-control form-control-sm border-0 shadow-none px-2" placeholder="Cth: Mengganti hose baru"></td>
+                                <td class="p-0"><input type="number" class="form-control form-control-sm border-0 shadow-none text-center" placeholder="Manual/Auto"></td>
+                                <td class="p-0"><input type="number" class="form-control form-control-sm border-0 shadow-none text-center" placeholder="Manual/Auto"></td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td class="p-0"><input type="text" class="form-control form-control-sm border-0 shadow-none px-2"></td>
+                                <td class="p-0"><input type="text" class="form-control form-control-sm border-0 shadow-none px-2"></td>
+                                <td class="p-0"><input type="number" class="form-control form-control-sm border-0 shadow-none text-center"></td>
+                                <td class="p-0"><input type="number" class="form-control form-control-sm border-0 shadow-none text-center"></td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td class="p-0"><input type="text" class="form-control form-control-sm border-0 shadow-none px-2"></td>
+                                <td class="p-0"><input type="text" class="form-control form-control-sm border-0 shadow-none px-2"></td>
+                                <td class="p-0"><input type="number" class="form-control form-control-sm border-0 shadow-none text-center"></td>
+                                <td class="p-0"><input type="number" class="form-control form-control-sm border-0 shadow-none text-center"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- JUDGEMENT & SIGNATURE -->
+            <div class="row mt-2 page-break-avoid">
+                <!-- Final Judgement -->
+                <div class="col-md-4">
+                    <table class="table table-bordered text-center table-sm align-middle h-100 mb-0">
+                        <tr>
+                            <td rowspan="2" class="fw-bold bg-light" width="30%">FINAL JUDGEMENT <br>
+                                <small class="text-danger fw-normal" style="font-size:0.6rem;">(Hanya diisi jika status DELAYED)</small>
+                            </td>
+                            <td width="15%"><input type="radio" name="judgement" value="OK (Go Produksi)" class="judge-radio" disabled></td>
+                            <td class="text-start" style="font-size: 0.75rem;">OK (GO Produksi)</td>
+                        </tr>
+                        <tr>
+                            <td><input type="radio" name="judgement" value="NG (Need Overhaul)" class="judge-radio" disabled></td>
+                            <td class="text-start" style="font-size: 0.75rem;">NG (Need Overhaul)</td>
+                        </tr>
+                    </table>
+                </div>
+                
+                <!-- Signature Block -->
+                <div class="col-md-8">
+                    <table class="table table-bordered text-center table-sm align-middle h-100 mb-0 table-dept">
+                        <thead class="table-light" style="font-size: 0.75rem;">
+                            <tr>
+                                <th width="20%">Quality Dept.</th>
+                                <th width="20%">Production Dept.</th>
+                                <th colspan="3" width="60%">Maintenance Division</th>
+                            </tr>
+                            <tr>
+                                <th>Acknowledge</th>
+                                <th>Acknowledge</th>
+                                <th width="20%">Approved</th>
+                                <th width="20%">Checked</th>
+                                <th width="20%">Prepared</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr style="height: 60px; vertical-align: bottom;">
+                                <td class="p-0 align-bottom"><input type="text" class="form-control form-control-sm text-center border-0 shadow-none mt-4" placeholder="(Nama)"></td>
+                                <td class="p-0 align-bottom"><input type="text" class="form-control form-control-sm text-center border-0 shadow-none mt-4" placeholder="(Nama)"></td>
+                                <td class="p-0 align-bottom"><input type="text" class="form-control form-control-sm text-center border-0 shadow-none mt-4" placeholder="(Nama)"></td>
+                                <td class="p-0 align-bottom"><input type="text" class="form-control form-control-sm text-center border-0 shadow-none mt-4" placeholder="(Nama)"></td>
+                                <td class="p-0 align-bottom"><input type="text" class="form-control form-control-sm text-center border-0 shadow-none mt-4" placeholder="(Nama)"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ACTION BUTTONS -->
+            <div class="mt-3 text-center no-print border-top pt-3">
+                <button type="submit" class="btn btn-primary px-4 me-2">💾 Simpan Data</button>
+                <button type="button" class="btn btn-success px-4" onclick="printDocument()">🖨️ Cetak PDF</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- HISTORY TABLE -->
+    <div class="sheet-container no-print">
+        <h5 class="fw-bold">Riwayat Pemeriksaan</h5>
+        <div class="table-responsive">
+            <table class="table table-hover table-sm mt-2">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Tanggal</th><th>Operator</th><th>Status</th><th>Judgement</th><th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="historyBody"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- TOAST NOTIFICATION -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="liveToast" class="toast align-items-center text-bg-success border-0" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body">
+                Data berhasil disimpan ke sistem!
+            </div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    // DATA OUTSIDE
+    const outData = [
+        { group: "1. MOLD ACCESORIES" },
+        { label: "1.A Sprue Bush", std: "Not Damaged (R20)" },
+        { label: "1.B Ejector Road", std: "Installed" },
+        { label: "1.C Mold Paint", std: "Standart MES" },
+        { label: "1.D Locket Ring", std: "Not Damaged" },
+        { label: "1.E Name Plate", std: "Std MES" },
+        { label: "1.F Safety Lock Mold", std: "Installed" },
+        { label: "1.G Eye Bold", std: "Not Broken" },
+        { label: "1.H Limit Switch", std: "Connected" },
+        { group: "2. COOLING SYSTEM" },
+        { label: "2.A Niple / Fitting Tube", std: "Not Broken / Leak" },
+        { label: "2.B Hose", std: "Not Leaking / Blocked" },
+        { label: "2.C Circulation", std: "Not Leaking / Blocked" },
+        { group: "3. HYDROLIC SYSTEM", hasToggle: true, toggleId: "hydro" },
+        { label: "3.A Cylinder", std: "Not Leaking / Blocked" },
+        { label: "3.B Hose & Coupler", std: "Installed / Not Leak" },
+        { label: "3.C Cable & Terminal", std: "Connected" },
+        { label: "3.D Shaft", std: "Not Scratch or Broken" },
+        { label: "3.E Limit Switch (Sensor Core)", std: "Connected" },
+        { group: "4. HOT RUNNER SYSTEM", hasToggle: true, toggleId: "hotrun" },
+        { label: "4.A Metal Connector", std: "Connected" },
+        { label: "4.B Cable & Terminal", std: "Connected/Tightened" },
+        { label: "4.C Heater & Termocouple", std: "Connected/Tightened" },
+        { label: "4.D Quantity Zone", std: "Standart Drawing" },
+        { label: "4.E Wiring", std: "Standart Drawing" },
+        { group: "5. VALVE GATE SYSTEM", hasToggle: true, toggleId: "valvegate" },
+        { label: "5.A Nipple/ Air Valve Terminal", std: "Not Broken" },
+        { label: "5.B Hose", std: "Not Leaking / Blocked" },
+        { label: "5.C Cylinder", std: "Not Leaking" },
+        { label: "5.D Pin Valve", std: "Not Scratch or Bending" },
+        { group: "* EXTRA CHECKS (LUAR)" },
+        { label: "Kekencangan Baut Clamping", std: "Tightened / Kuat" },
+        { label: "Aplikasi Anti Karat / Rust Preventative", std: "Applied" }
+    ];
+
+    // DATA INSIDE
+    const inData = [
+        { group: "A CAVITY SIDE" },
+        { label: "A.1 Cavity Surface", std: "Not Damaged" },
+        { label: "A.2 Shibo Surface", std: "Not Scratch" },
+        { label: "A.3 Mirror Surface", std: "Not Scratch" },
+        { label: "A.4 Guide Pin / Guide Bush", std: "Not Scratch" },
+        { label: "A.5 Parting Line", std: "Not Damaged" },
+        { label: "A.6 Angular Pin", std: "Not Scratch or Bending" },
+        { label: "A.7 Gas Vent", std: "Not Clogged" },
+        { group: "B CORE SIDE" },
+        { label: "B.1 Core Surface", std: "Not Damaged" },
+        { label: "B.2 Slider Unit", std: "Not Loss or Jamed" },
+        { label: "B.3 Pin Slave", std: "Not Loss or Jamed" },
+        { label: "B.4 Pin Ejector", std: "Not Loss or Jamed" },
+        { label: "B.5 Lifter / Keysacore", std: "Not Scratch or Jamed" },
+        { label: "B.6 Guide Bush / Guide Pin", std: "Not Scratch" },
+        { label: "B.7 Spring Slider", std: "Not Broken or Bending" },
+        { label: "B.8 Ejector Spring / Gas Spring", std: "Not Broken/Not Leaking" },
+        { label: "B.9 Gas Vent", std: "Not Clogged" },
+        { group: "* EXTRA CHECKS (DALAM)" },
+        { label: "Pemeriksaan O-Ring Air", std: "Not Pinched / Leak" },
+        { label: "Pelumasan / Grease Ejector", std: "Lubricated" },
+        { label: "Descaling Jalur Air Pendingin", std: "Cleaned" }
+    ];
+
+    // Render Table: Diperbarui dengan kolom BEFORE dan AFTER
+    function renderTable(data, elementId) {
+        let html = '';
+        let currentToggleClass = '';
+
+        data.forEach((row, index) => {
+            if (row.group) {
+                if (row.hasToggle) {
+                    currentToggleClass = 'toggle-' + row.toggleId;
+                    html += `<tr class="table-secondary" style="font-size:0.75rem;">
+                                <td colspan="2" class="fw-bold align-middle">${row.group}</td>
+                                <td colspan="2" class="p-1">
+                                    <select class="form-select form-select-sm border-secondary text-center fw-bold" style="background-color: #d1e7dd;" onchange="toggleGroupStatus('${currentToggleClass}', this.value)">
+                                        <option value="USE">USE</option>
+                                        <option value="NOT USE">NOT USE</option>
+                                    </select>
+                                </td>
+                             </tr>`;
+                } else {
+                    currentToggleClass = '';
+                    html += `<tr class="table-secondary fw-bold" style="font-size:0.75rem;"><td colspan="4">${row.group}</td></tr>`;
+                }
+            } else {
+                html += `<tr>
+                            <td>${row.label}</td>
+                            <td class="text-muted" style="font-size:0.65rem;">${row.std}</td>
+                            <td class="p-1">
+                                <select class="form-select form-select-sm border-secondary text-center check-before ${currentToggleClass}" onchange="syncAfter(this); calculateScore()">
+                                    <option value=""></option><option value="OK">OK</option><option value="NG">NG</option><option value="NA">N/A</option>
+                                </select>
+                            </td>
+                            <td class="p-1">
+                                <select class="form-select form-select-sm border-secondary text-center check-after ${currentToggleClass}" onchange="calculateScore()">
+                                    <option value=""></option><option value="OK">OK</option><option value="NG">NG</option><option value="NA">N/A</option>
+                                </select>
+                            </td>
+                         </tr>`;
+            }
+        });
+        document.getElementById(elementId).innerHTML = html;
+    }
+
+    // Auto-fill (Sinkronisasi): Jika BEFORE OK, otomatis AFTER menjadi OK
+    window.syncAfter = function(beforeElem) {
+        // Cari elemen select "AFTER" di baris yang sama
+        let afterElem = beforeElem.parentElement.nextElementSibling.querySelector('.check-after');
+        
+        if (beforeElem.value === 'OK' || beforeElem.value === 'NA') {
+            afterElem.value = beforeElem.value;
+        } else if (beforeElem.value === 'NG') {
+            afterElem.value = ''; // Kosongkan agar operator bisa mengisi setelah diperbaiki
+        }
+    };
+
+    // Fungsi Kalkulasi Persentase (Otomatis Dihitung Setiap Ada Perubahan)
+    window.calculateScore = function() {
+        let beforeItems = document.querySelectorAll('.check-before');
+        let afterItems = document.querySelectorAll('.check-after');
+        
+        let bTotalActive = 0, bTotalOK = 0;
+        beforeItems.forEach(item => {
+            if (!item.disabled && (item.value === 'OK' || item.value === 'NG')) {
+                bTotalActive++;
+                if (item.value === 'OK') bTotalOK++;
+            }
+        });
+
+        let aTotalActive = 0, aTotalOK = 0;
+        afterItems.forEach(item => {
+            if (!item.disabled && (item.value === 'OK' || item.value === 'NG')) {
+                aTotalActive++;
+                if (item.value === 'OK') aTotalOK++;
+            }
+        });
+
+        // Hitung Before
+        let beforePct = bTotalActive > 0 ? ((bTotalOK / bTotalActive) * 100).toFixed(1) : 0;
+        document.getElementById('sysBeforePct').innerText = beforePct + '%';
+        
+        // Hitung After
+        let afterPct = aTotalActive > 0 ? ((aTotalOK / aTotalActive) * 100).toFixed(1) : 0;
+        if (aTotalActive > 0) {
+            document.getElementById('sysAfterPct').innerText = afterPct + '%';
+        } else {
+            document.getElementById('sysAfterPct').innerText = '-';
+        }
+    };
+
+    // Fungsi untuk Disable/Enable otomatis item berdasarkan pilihan grup
+    window.toggleGroupStatus = function(toggleClass, status) {
+        let items = document.querySelectorAll('.' + toggleClass);
+        items.forEach(item => {
+            if (status === 'NOT USE') {
+                item.value = 'NA';
+                item.disabled = true;
+            } else {
+                item.value = '';
+                item.disabled = false;
+            }
+        });
+        calculateScore(); // Hitung ulang skor setelah toggle
+    };
+
+    renderTable(outData, 'outTable');
+    renderTable(inData, 'inTable');
+
+    // LOGIKA FINAL JUDGEMENT: Aktif hanya jika STATUS = DELAYED
+    const statusSelect = document.querySelector('select[name="status"]');
+    const judgeRadios = document.querySelectorAll('.judge-radio');
+
+    statusSelect.addEventListener('change', function() {
+        if (this.value === 'DELAYED') {
+            judgeRadios.forEach(r => { r.disabled = false; });
+        } else {
+            judgeRadios.forEach(r => { r.disabled = true; r.checked = false; });
+        }
+    });
+
+    // LocalStorage Setup
+    const STORAGE_KEY = 'MOLD_DATA';
+    
+    function loadHistory() {
+        let history = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+        let tbody = document.getElementById('historyBody');
+        tbody.innerHTML = '';
+        
+        if(history.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="6" class="text-center text-muted">Belum ada data...</td></tr>`;
+            return;
+        }
+
+        history.reverse().forEach(data => {
+            let color = 'secondary';
+            if (data.judgement.includes('OK (Go Produksi)')) color = 'success';
+            else if (data.judgement.includes('NG')) color = 'danger';
+
+            tbody.innerHTML += `
+                <tr>
+                    <td>${data.date}</td>
+                    <td>${data.operator}</td>
+                    <td>${data.status}</td>
+                    <td><span class="badge bg-${color}">${data.judgement}</span></td>
+                    <td><button type="button" class="btn btn-sm btn-outline-danger py-0" onclick="deleteData(${data.id})">Hapus</button></td>
+                </tr>`;
+        });
+    }
+
+    document.getElementById('moldForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        let formData = new FormData(this);
+        let finalJudge = formData.get('judgement');
+        let formStatus = formData.get('status');
+
+        // Validasi Cerdas
+        if (formStatus === 'ON TIME') {
+            finalJudge = 'ON TIME (Tanpa Delay)';
+        } else if (formStatus === 'DELAYED' && !finalJudge) {
+            alert('Status pemeriksaan Anda adalah DELAYED. Harap pilih salah satu Final Judgement!');
+            return; // Cegah simpan jika belum dipilih
+        }
+
+        let newData = {
+            id: Date.now(),
+            date: formData.get('maintenanceDate'),
+            operator: formData.get('operator'),
+            status: formStatus,
+            judgement: finalJudge
+        };
+
+        let history = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+        history.push(newData);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(history));
+
+        // Show Toast (Modern Alert)
+        const toastEl = document.getElementById('liveToast');
+        const toast = new bootstrap.Toast(toastEl);
+        toast.show();
+
+        this.reset();
+        
+        // Reset manual UI State
+        calculateScore();
+        statusSelect.dispatchEvent(new Event('change')); 
+        
+        loadHistory();
+    });
+
+    window.deleteData = function(id) {
+        if(confirm("Hapus riwayat ini?")) {
+            let history = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+            history = history.filter(item => item.id !== id);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(history));
+            loadHistory();
+        }
+    }
+
+    // Fungsi cetak yang diperbarui agar lebih responsif
+    window.printDocument = function() {
+        window.focus(); 
+        setTimeout(function() {
+            window.print();
+        }, 150);
+    };
+
+    window.onload = function() {
+        document.querySelector('input[name="maintenanceDate"]').valueAsDate = new Date();
+        loadHistory();
+        statusSelect.dispatchEvent(new Event('change')); // Memicu logika disable/enable Judgement pertama kali
+    };
+</script>
+</body>
+</html>
